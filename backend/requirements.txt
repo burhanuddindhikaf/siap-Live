@@ -1,0 +1,18 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.0
+scikit-learn==1.4.2
+numpy==1.26.4
+
+# Live chat (tidak perlu API key untuk baca)
+pytchat==0.5.5
+
+# Google API (untuk delete & ban — butuh OAuth)
+google-api-python-client==2.127.0
+google-auth==2.29.0
+google-auth-oauthlib==1.2.0
+google-auth-httplib2==0.2.0
+
+# Preprocessing Bahasa Indonesia
+PySastrawi==1.2.0
+anyascii==0.3.2

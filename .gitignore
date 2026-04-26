@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.whl
+*.sqlite3
+*.log
+*.pot
+*.pyc
+
+# Virtual environments
+venv/
+backend/venv/
+.env
+.env.*
+
+# PyInstaller build artifacts
+backend/build/
+backend/dist/
+backend/*.spec
+
+# Model / generated files
+backend/token.json
+backend/client_secret.json
+
+# Node / Electron
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Electron build output
+electron/dist/
+
+# Frontend artifacts
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# dist and build directories
+dist/
+build/

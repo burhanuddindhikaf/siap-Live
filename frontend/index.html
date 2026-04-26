@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Moderator — SIAP-Live</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════════════ SCAN LINE OVERLAY -->
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- ════════════════════════════════════════════════════════════════ SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <polygon
+              points="14,2 26,8 26,20 14,26 2,20 2,8"
+              stroke="var(--accent)"
+              stroke-width="1.5"
+              fill="none"
+            />
+            <polygon
+              points="14,7 21,11 21,17 14,21 7,17 7,11"
+              fill="var(--accent)"
+              opacity="0.2"
+            />
+            <circle cx="14" cy="14" r="3" fill="var(--accent)" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-title">SIAP Live</div>
+          <div class="logo-sub">v1.0.0</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button
+          class="nav-item active"
+          data-tab="dashboard"
+          onclick="switchTab('dashboard', this)"
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          Dashboard
+        </button>
+        <button
+          class="nav-item"
+          data-tab="livechat"
+          onclick="switchTab('livechat', this)"
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            />
+          </svg>
+          Live Chat
+          <span class="nav-badge" id="livechat-badge">0</span>
+        </button>
+        <button
+          class="nav-item"
+          data-tab="deleted"
+          onclick="switchTab('deleted', this)"
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14H6L5 6" />
+            <path d="M10 11v6M14 11v6" />
+          </svg>
+          Dihapus
+          <span class="nav-badge danger" id="deleted-badge">0</span>
+        </button>
+        <button
+          class="nav-item"
+          data-tab="banned"
+          onclick="switchTab('banned', this)"
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+          </svg>
+          Banned
+          <span class="nav-badge danger" id="banned-badge">0</span>
+        </button>
+        <button
+          class="nav-item"
+          data-tab="settings"
+          onclick="switchTab('settings', this)"
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+            />
+          </svg>
+          Pengaturan
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-row">
+          <span class="status-dot" id="backend-dot"></span>
+          <span class="status-label" id="backend-status">Backend offline</span>
+        </div>
+        <div class="status-row">
+          <span class="status-dot" id="stream-dot"></span>
+          <span class="status-label" id="stream-status">Tidak ada stream</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════════════════════════════ MAIN AREA -->
+    <main class="main-content">
+      <!-- ─────────────────────────────────────────── TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title" id="page-title">Dashboard</span>
+          <span class="topbar-breadcrumb">/ Overview</span>
+        </div>
+        <div class="topbar-right">
+          <div
+            class="pulse-container"
+            id="live-indicator"
+            style="display: none"
+          >
+            <span class="pulse-dot"></span>
+            <span class="pulse-label">LIVE</span>
+          </div>
+          <div class="clock-display" id="clock">--:--:--</div>
+        </div>
+      </header>
+
+      <!-- ═══════════════════════════════════════════ TAB: DASHBOARD -->
+      <section class="tab-content active" id="tab-dashboard">
+        <!-- Control Panel -->
+        <div class="control-panel">
+          <div class="cp-input-group">
+            <label class="cp-label">YouTube URL / Video ID</label>
+            <div class="cp-input-row">
+              <div class="input-icon-wrap">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="input-icon"
+                >
+                  <path
+                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"
+                  />
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="video-url"
+                class="cp-input"
+                placeholder="https://youtube.com/watch?v=... atau video ID"
+                onchange="autoFillLiveChatId()"
+                onblur="autoFillLiveChatId()"
+              />
+            </div>
+            <span
+              style="
+                font-family: var(--font-mono);
+                font-size: 10px;
+                color: var(--text-3);
+                margin-top: 2px;
+              "
+            ></span>
+          </div>
+          <div class="cp-actions">
+            <button
+              class="btn-start"
+              id="btn-start"
+              onclick="startModeration()"
+            >
+              <svg
+                width="14"
+                height="14"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <polygon points="5,3 19,12 5,21" />
+              </svg>
+              Mulai Moderasi
+            </button>
+            <button
+              class="btn-stop"
+              id="btn-stop"
+              onclick="stopModeration()"
+              disabled
+            >
+              <svg
+                width="14"
+                height="14"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <rect x="3" y="3" width="18" height="18" />
+              </svg>
+              Stop
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Total Komentar</div>
+            </div>
+            <div class="stat-delta" id="stat-total-rate">+0/min</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-clean">0</div>
+              <div class="stat-label">Komentar Bersih</div>
+            </div>
+            <div class="stat-delta safe">aman</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-judi">0</div>
+              <div class="stat-label">Terdeteksi Judi</div>
+            </div>
+            <div class="stat-delta danger" id="stat-judi-pct">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14H6L5 6" />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-deleted">0</div>
+              <div class="stat-label">Dihapus</div>
+            </div>
+            <div class="stat-delta danger" id="stat-banned-val">0 banned</div>
+          </div>
+        </div>
+
+        <!-- Auto-mod toggle + recent activity -->
+        <div class="dashboard-lower">
+          <div class="automod-panel">
+            <div class="automod-header">
+              <div>
+                <div class="automod-title">Auto-Moderasi</div>
+                <div class="automod-sub">
+                  Hapus komentar judi secara otomatis
+                </div>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="auto-mod"
+                  onchange="toggleAutoMod(this)"
+                />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="automod-opts" id="automod-opts" style="display: none">
+              <label class="opt-check">
+                <input type="checkbox" id="opt-delete" checked /> Auto-hapus
+                komentar
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" id="opt-ban" /> Auto-ban pengirim
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" id="opt-notify" unchecked hidden />
+              </label>
+
+              <div class="threshold-row">
+                <span>Threshold confidence</span>
+                <input
+                  type="range"
+                  id="threshold"
+                  min="0.5"
+                  max="1"
+                  step="0.05"
+                  value="0.8"
+                  oninput="updateThreshold(this)"
+                />
+                <span id="threshold-val" class="threshold-num">0.80</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-panel">
+            <div class="activity-header">Aktivitas Terbaru</div>
+            <div class="activity-log" id="activity-log">
+              <div class="activity-empty">Belum ada aktivitas</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ TAB: LIVE CHAT -->
+      <section class="tab-content" id="tab-livechat">
+        <div class="tab-toolbar">
+          <span class="tab-toolbar-title">Live Chat</span>
+          <div class="toolbar-right">
+            <button class="btn-sm" onclick="clearPanel('livechat-list')">
+              Bersihkan Panel
+            </button>
+            <label class="opt-check small">
+              <input
+                type="checkbox"
+                id="filter-judi"
+                onchange="applyFilter()"
+              />
+              Tampilkan hanya judi
+            </label>
+          </div>
+        </div>
+        <div class="chat-list" id="livechat-list">
+          <div class="chat-empty">
+            <svg
+              width="40"
+              height="40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              opacity="0.3"
+            >
+              <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+              />
+            </svg>
+            <p>Mulai moderasi untuk melihat live chat</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ TAB: DELETED -->
+      <section class="tab-content" id="tab-deleted">
+        <div class="tab-toolbar">
+          <span class="tab-toolbar-title">Komentar Dihapus</span>
+          <button class="btn-sm danger" onclick="clearPanel('deleted-list')">
+            Clear Log
+          </button>
+        </div>
+        <div class="chat-list" id="deleted-list">
+          <div class="chat-empty">
+            <svg
+              width="40"
+              height="40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              opacity="0.3"
+            >
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14H6L5 6" />
+            </svg>
+            <p>Belum ada komentar yang dihapus</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ TAB: BANNED -->
+      <section class="tab-content" id="tab-banned">
+        <div class="tab-toolbar">
+          <span class="tab-toolbar-title">User Diblokir</span>
+          <button class="btn-sm danger" onclick="clearPanel('banned-list')">
+            Clear Log
+          </button>
+        </div>
+        <div class="banned-list" id="banned-list">
+          <div class="chat-empty">
+            <svg
+              width="40"
+              height="40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              opacity="0.3"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+            <p>Belum ada user yang diblokir</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ TAB: SETTINGS -->
+      <section class="tab-content" id="tab-settings">
+        <div class="settings-container">
+          <div class="settings-section">
+            <h3 class="settings-title">Koneksi Backend</h3>
+            <div class="settings-row">
+              <label>Backend URL</label>
+              <input
+                type="text"
+                id="backend-url"
+                class="cp-input"
+                value="http://127.0.0.1:8000"
+              />
+            </div>
+            <button class="btn-sm" onclick="checkBackend()">
+              Test Koneksi
+            </button>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-title">OAuth (Hapus / Ban)</h3>
+            <div class="settings-row">
+              <label>Status</label>
+              <span
+                id="oauth-status"
+                style="
+                  font-family: var(--font-mono);
+                  font-size: 12px;
+                  color: var(--text-3);
+                "
+                >Memeriksa…</span
+              >
+            </div>
+            <div class="settings-row">
+              <label>Live Chat ID</label>
+              <input
+                type="text"
+                id="live-chat-id-input"
+                class="cp-input"
+                placeholder="Untuk fitur ban (opsional)"
+              />
+            </div>
+            <div class="settings-row">
+              <label>Durasi Ban</label>
+              <input
+                type="number"
+                id="ban-duration"
+                class="cp-input"
+                value="300"
+                min="10"
+                style="width: 80px"
+              />
+              <span
+                style="font-size: 11px; color: var(--text-3); margin-left: 6px"
+                >detik (temporary ban)</span
+              >
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 4px">
+              <button class="btn-sm" onclick="doOAuthLogin()">
+                🔐 Login OAuth (sekali saja)
+              </button>
+              <button class="btn-sm" onclick="doOAuthLogout()">
+                🔓 Logout OAuth
+              </button>
+              <button class="btn-sm" onclick="checkAuthStatus()">
+                Cek Status
+              </button>
+            </div>
+            <p class="settings-note">
+              Token disimpan di token.json dan auto-refresh otomatis. Login
+              hanya diperlukan 1x. Letakkan client_secret.json di folder
+              backend/ sebelum login.
+            </p>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-title">Interval Polling</h3>
+            <div class="settings-row">
+              <label>Interval (detik)</label>
+              <input
+                type="number"
+                id="poll-interval"
+                class="cp-input"
+                value="1"
+                min="1"
+                max="30"
+                style="width: 80px"
+              />
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-title">Model Info</h3>
+            <div class="model-info-grid" id="model-info">
+              <div class="model-info-row">
+                <span>Status Model</span><span id="model-status-val">—</span>
+              </div>
+              <div class="model-info-row">
+                <span>Vectorizer</span><span id="vect-status-val">—</span>
+              </div>
+              <div class="model-info-row">
+                <span>Google API</span><span id="gapi-status-val">—</span>
+              </div>
+            </div>
+            <button class="btn-sm" onclick="fetchModelInfo()">
+              Refresh Status
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════════════════════════════════════ TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
