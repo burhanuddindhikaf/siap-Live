@@ -3,6 +3,52 @@
 Aplikasi desktop moderasi komentar promosi judi online pada YouTube Live Streaming,
 menggunakan Machine Learning (Naive Bayes) dengan preprocessing Bahasa Indonesia penuh.
 
+## 📌 Tentang Proyek
+
+SIAP Live merupakan sistem pendukung moderator live streaming YouTube yang dirancang untuk membantu mendeteksi komentar yang berpotensi mengandung promosi perjudian secara real-time. Aplikasi ini menggabungkan teknologi live chat monitoring, preprocessing teks Bahasa Indonesia, dan model klasifikasi machine learning untuk memisahkan komentar yang termasuk kategori "judi" dan "bukan judi".
+
+Proyek ini dibuat untuk mengatasi kebutuhan moderasi yang cepat dan otomatis, terutama pada sesi live streaming dengan volume komentar yang tinggi. Dengan pendekatan ini, moderator tidak perlu memeriksa satu per satu komentar manual, karena sistem dapat menyorot komentar mencurigakan, membantu pengambilan keputusan, dan bahkan dapat diintegrasikan dengan fitur penghapusan komentar atau ban akun jika kredensial OAuth YouTube tersedia.
+
+### Tujuan utama proyek
+
+- Mendeteksi promosi judi atau aktivitas perjudian dalam komentar live chat YouTube.
+- Membantu moderator mengontrol interaksi di ruang live streaming secara lebih efisien.
+- Menggunakan pendekatan berbasis teks dan NLP agar proses deteksi dapat dilakukan otomatis.
+- Menyediakan antarmuka desktop yang mudah digunakan bagi pengguna non-teknis.
+
+### Fitur utama
+
+- Monitoring live chat YouTube tanpa perlu API key melalui library `pytchat`.
+- Preprocessing teks Bahasa Indonesia menggunakan kombinasi `anyascii`, lowercase, penghapusan URL/simbol, stopword removal, dan stemming Sastrawi.
+- Klasifikasi komentar menggunakan model Naive Bayes yang di-load dari file `.pkl`.
+- Fallback keyword-based detection untuk menjaga sistem tetap bekerja saat model tidak tersedia.
+- Integrasi OAuth2 Google untuk fitur penghapusan komentar dan pemblokiran pengguna.
+- Antarmuka desktop berbasis Electron yang menampilkan status koneksi, live chat, dan hasil prediksi.
+
+### Alur kerja sistem
+
+1. Aplikasi membaca live chat dari stream YouTube yang sedang aktif.
+2. Setiap komentar diproses melalui pipeline preprocessing untuk menormalisasi teks.
+3. Teks yang sudah bersih dikirim ke model klasifikasi.
+4. Jika komentar terdeteksi sebagai promosi judi, hasilnya akan ditandai untuk ditinjau atau ditindaklanjuti.
+5. Moderator dapat menggunakan fitur tambahan seperti penghapusan komentar atau ban pengguna berdasarkan izin OAuth yang telah terhubung.
+
+Dengan arsitektur backend + frontend + desktop wrapper, sistem ini dapat dijalankan dalam lingkungan pengembangan maupun dibangun menjadi aplikasi standalone yang lebih mudah digunakan.
+
+## 🖼️ Tampilan Aplikasi
+
+Berikut beberapa tampilan utama dari aplikasi SIAP Live:
+
+![Dashboard SIAP Live](image/Screenshot%202026-04-06%20201557.png)
+
+![Live Chat SIAP Live](image/Screenshot%202026-04-06%20201600.png)
+
+![Komentar Dihapus SIAP Live](image/Screenshot%202026-04-06%20201603.png)
+
+![User Diblokir SIAP Live](image/Screenshot%202026-04-06%20201605.png)
+
+![Pengaturan SIAP Live](image/Screenshot%202026-04-06%20201608.png)
+
 ---
 
 ## 📁 Struktur Folder
